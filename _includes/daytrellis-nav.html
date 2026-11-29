@@ -1,0 +1,14 @@
+<nav class="dt-topbar" aria-label="DayTrellis navigation">
+  <a href="{{ '/' | relative_url }}" class="back-link dt-home-link">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    <span>{{ site.author }}</span>
+  </a>
+
+  <div class="dt-nav-pills" role="list">
+    <a href="{{ '/daytrellis/' | relative_url }}" class="dt-nav-pill{% if page.dt_nav == 'overview' %} is-active{% endif %}" role="listitem"{% if page.dt_nav == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+    <a href="{{ '/daytrellis/privacy/' | relative_url }}" class="dt-nav-pill{% if page.dt_nav == 'privacy' %} is-active{% endif %}" role="listitem"{% if page.dt_nav == 'privacy' %} aria-current="page"{% endif %}>Privacy Policy</a>
+    <a href="{{ '/daytrellis/terms/' | relative_url }}" class="dt-nav-pill{% if page.dt_nav == 'terms' %} is-active{% endif %}" role="listitem"{% if page.dt_nav == 'terms' %} aria-current="page"{% endif %}>Terms</a>
+    <a href="{{ '/daytrellis/support/' | relative_url }}" class="dt-nav-pill{% if page.dt_nav == 'support' %} is-active{% endif %}" role="listitem"{% if page.dt_nav == 'support' %} aria-current="page"{% endif %}>Support &amp; FAQ</a>
+    <a href="{{ '/daytrellis/changelog/' | relative_url }}" class="dt-nav-pill{% if page.dt_nav == 'changelog' %} is-active{% endif %}" role="listitem"{% if page.dt_nav == 'changelog' %} aria-current="page"{% endif %}>Changelog</a>
+  </div>
+</nav>

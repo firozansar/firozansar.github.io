@@ -1,0 +1,259 @@
+---
+layout: layout
+title: "DayTrellis — Daily Structure & Habit App for Android & iOS"
+description: "DayTrellis helps you structure your day and build steady habits on Android and iOS—100% private, offline-first, and stored entirely on your device."
+permalink: /daytrellis/
+dt_nav: overview
+---
+
+<div class="dt-page">
+  <div class="container">
+    {% include daytrellis-nav.html %}
+  </div>
+
+  <!-- DAYTRELLIS HERO -->
+  <section class="dt-hero" aria-label="DayTrellis Overview">
+    <div class="container dt-hero-grid">
+      <div class="dt-hero-copy">
+        <div class="dt-brand-row hero-anim" style="--delay: 0ms;">
+          <img src="{{ '/static/img/daytrellis-icon.svg' | relative_url }}" alt="DayTrellis app icon" class="dt-hero-icon" width="76" height="76">
+          <div class="dt-brand-badges">
+            <span class="hero-badge dt-status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{{ site.daytrellis.status }} &middot; {{ site.daytrellis.platforms }}</span>
+            </span>
+          </div>
+        </div>
+
+        <h1 class="dt-hero-title hero-anim" style="--delay: 100ms;">{{ site.daytrellis.name }}</h1>
+
+        <p class="dt-hero-lead hero-anim" style="--delay: 180ms;">
+          {{ site.daytrellis.tagline }}
+        </p>
+
+        <div class="dt-hero-badges hero-anim" style="--delay: 260ms;">
+          {% include daytrellis-badges.html %}
+        </div>
+
+        <div class="dt-hero-actions hero-anim" style="--delay: 340ms;">
+          <a href="mailto:{{ site.daytrellis.support_email }}?subject=DayTrellis%20Early%20Access" class="btn-primary">
+            <span>Request Early Access</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#documents" class="btn-secondary">
+            <span>Supporting Docs</span>
+          </a>
+        </div>
+
+        <div class="dt-trust-strip hero-anim" style="--delay: 420ms;">
+          <span class="dt-trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>On-device only</span>
+          </span>
+          <span class="dt-trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>No account required</span>
+          </span>
+          <span class="dt-trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            <span>Zero tracking or ads</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Stylised Device Preview -->
+      <div class="dt-hero-visual hero-anim" style="--delay: 220ms;" aria-hidden="true">
+        <div class="dt-phone-frame glass-card">
+          <div class="dt-phone-notch"></div>
+          <div class="dt-phone-screen">
+            <div class="dt-mock-header">
+              <div>
+                <span class="dt-mock-eyebrow">Today's Trellis</span>
+                <div class="dt-mock-date">Daily Flow</div>
+              </div>
+              <span class="dt-mock-chip">Local &middot; Private</span>
+            </div>
+
+            <div class="dt-mock-progress">
+              <div class="dt-mock-progress-top">
+                <span>Daily Rhythm</span>
+                <span class="dt-mock-pct">75%</span>
+              </div>
+              <div class="dt-mock-bar">
+                <div class="dt-mock-bar-fill"></div>
+              </div>
+            </div>
+
+            <div class="dt-mock-list">
+              <div class="dt-mock-item is-done">
+                <span class="dt-mock-check"></span>
+                <div class="dt-mock-item-text">
+                  <strong>Morning Focus Block</strong>
+                  <span>08:00 &ndash; 09:30 &middot; Deep work</span>
+                </div>
+              </div>
+              <div class="dt-mock-item is-done">
+                <span class="dt-mock-check"></span>
+                <div class="dt-mock-item-text">
+                  <strong>Walk &amp; Reset</strong>
+                  <span>12:30 &ndash; 13:00 &middot; Daily habit</span>
+                </div>
+              </div>
+              <div class="dt-mock-item is-active">
+                <span class="dt-mock-check"></span>
+                <div class="dt-mock-item-text">
+                  <strong>Afternoon Priorities</strong>
+                  <span>14:00 &ndash; 16:00 &middot; In progress</span>
+                </div>
+              </div>
+              <div class="dt-mock-item">
+                <span class="dt-mock-check"></span>
+                <div class="dt-mock-item-text">
+                  <strong>Evening Wind-Down</strong>
+                  <span>21:00 &middot; Reflection</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS / FEATURES -->
+  <section class="section dt-section-compact" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">01 / Designed for Calm Progress</span>
+        <h2 class="section-title">Why DayTrellis</h2>
+        <p class="section-desc">A focused companion for structuring your day—built for speed, clarity, and complete respect for your privacy.</p>
+      </div>
+
+      <div class="dt-feature-grid">
+        <article class="dt-feature-card glass-card reveal" data-spotlight style="--stagger: 0;">
+          <div class="dt-feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3 class="dt-feature-title">Clear Daily Structure</h3>
+          <p class="dt-feature-desc">Shape your routines, priorities, and habits into a simple visual rhythm you can adapt day by day without overwhelm.</p>
+        </article>
+
+        <article class="dt-feature-card glass-card reveal" data-spotlight style="--stagger: 1;">
+          <div class="dt-feature-icon dt-feature-icon-sky">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="dt-feature-title">Private by Architecture</h3>
+          <p class="dt-feature-desc">Everything lives strictly on your phone. No sign-ups, no cloud profiling, no third-party analytics SDKs, and no advertisements.</p>
+        </article>
+
+        <article class="dt-feature-card glass-card reveal" data-spotlight style="--stagger: 2;">
+          <div class="dt-feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h3 class="dt-feature-title">Crafted for Android &amp; iOS</h3>
+          <p class="dt-feature-desc">Built with mobile-first polish, responsive gestures, offline reliability, and seamless dark and light appearance support.</p>
+        </article>
+
+        <article class="dt-feature-card glass-card reveal" data-spotlight style="--stagger: 3;">
+          <div class="dt-feature-icon dt-feature-icon-sky">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 class="dt-feature-title">Fast &amp; Offline-First</h3>
+          <p class="dt-feature-desc">Open the app and act immediately—even in airplane mode or poor reception—with zero loading spinners waiting on remote servers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY PROMISE BANNER -->
+  <section class="section dt-section-compact" aria-label="Privacy commitment">
+    <div class="container">
+      <div class="dt-privacy-banner glass-card reveal" data-spotlight>
+        <div class="dt-privacy-copy">
+          <span class="section-eyebrow">Privacy-First Commitment</span>
+          <h2 class="dt-privacy-title">Your days belong to you—never to a server.</h2>
+          <p class="dt-privacy-desc">
+            DayTrellis operates completely locally on your Android or iOS device. We do not collect personal information, require accounts, or sell data. Read our plain-English Privacy Policy for full transparency.
+          </p>
+        </div>
+        <a href="{{ '/daytrellis/privacy/' | relative_url }}" class="btn-secondary dt-privacy-cta">
+          <span>Read Privacy Policy</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTING DOCUMENTS HUB -->
+  <section class="section dt-section-compact" id="documents">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">02 / Supporting Documents</span>
+        <h2 class="section-title">Documentation &amp; Legal</h2>
+        <p class="section-desc">Official resources, policies, and help documentation for DayTrellis on Android and iOS.</p>
+      </div>
+
+      <div class="dt-docs-grid">
+        <a href="{{ '/daytrellis/privacy/' | relative_url }}" class="dt-doc-card glass-card reveal" data-spotlight style="--stagger: 0;">
+          <div class="dt-doc-card-head">
+            <span class="dt-doc-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="tag-pill">Legal</span>
+          </div>
+          <h3 class="dt-doc-card-title">Privacy Policy</h3>
+          <p class="dt-doc-card-desc">How DayTrellis protects your privacy through 100% local on-device storage with zero data collection.</p>
+          <span class="blog-read-more">
+            <span>View policy</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+
+        <a href="{{ '/daytrellis/terms/' | relative_url }}" class="dt-doc-card glass-card reveal" data-spotlight style="--stagger: 1;">
+          <div class="dt-doc-card-head">
+            <span class="dt-doc-card-icon dt-feature-icon-sky">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <span class="tag-pill">Legal</span>
+          </div>
+          <h3 class="dt-doc-card-title">Terms of Service</h3>
+          <p class="dt-doc-card-desc">License terms, user responsibilities, platform terms for Google Play &amp; App Store, and disclaimers.</p>
+          <span class="blog-read-more">
+            <span>View terms</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+
+        <a href="{{ '/daytrellis/support/' | relative_url }}" class="dt-doc-card glass-card reveal" data-spotlight style="--stagger: 2;">
+          <div class="dt-doc-card-head">
+            <span class="dt-doc-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <span class="tag-pill">Help</span>
+          </div>
+          <h3 class="dt-doc-card-title">Support &amp; FAQ</h3>
+          <p class="dt-doc-card-desc">Answers to common questions, backup &amp; data deletion tips, and direct developer support contact.</p>
+          <span class="blog-read-more">
+            <span>Get support</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+
+        <a href="{{ '/daytrellis/changelog/' | relative_url }}" class="dt-doc-card glass-card reveal" data-spotlight style="--stagger: 3;">
+          <div class="dt-doc-card-head">
+            <span class="dt-doc-card-icon dt-feature-icon-sky">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <span class="tag-pill">Releases</span>
+          </div>
+          <h3 class="dt-doc-card-title">Release Notes &amp; Changelog</h3>
+          <p class="dt-doc-card-desc">Track version history, launch milestones, and upcoming improvements for Android and iOS.</p>
+          <span class="blog-read-more">
+            <span>View changelog</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

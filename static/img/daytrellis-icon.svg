@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="DayTrellis App Icon">
+  <defs>
+    <linearGradient id="dt-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1326"/>
+      <stop offset="55%" stop-color="#0f213d"/>
+      <stop offset="100%" stop-color="#132e4a"/>
+    </linearGradient>
+    <linearGradient id="dt-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="dt-sun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="dt-glow" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded squircle background -->
+  <rect width="256" height="256" rx="56" fill="url(#dt-bg)"/>
+  <rect width="256" height="256" rx="56" fill="url(#dt-glow)"/>
+  <rect x="4" y="4" width="248" height="248" rx="52" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+
+  <!-- Rising sun arc (Day) -->
+  <circle cx="128" cy="90" r="34" fill="url(#dt-sun)" opacity="0.92"/>
+  <circle cx="128" cy="90" r="46" fill="none" stroke="url(#dt-sun)" stroke-width="2.5" stroke-opacity="0.32"/>
+
+  <!-- Trellis lattice bars -->
+  <g stroke="url(#dt-accent)" stroke-width="11" stroke-linecap="round">
+    <!-- Vertical uprights -->
+    <line x1="72" y1="92" x2="72" y2="200"/>
+    <line x1="128" y1="108" x2="128" y2="200"/>
+    <line x1="184" y1="92" x2="184" y2="200"/>
+    <!-- Horizontal crossbars -->
+    <line x1="56" y1="128" x2="200" y2="128"/>
+    <line x1="56" y1="170" x2="200" y2="170"/>
+  </g>
+
+  <!-- Subtle leaf / growth nodes at trellis intersections -->
+  <circle cx="72" cy="128" r="8" fill="#6ee7b7"/>
+  <circle cx="128" cy="128" r="8" fill="#ffffff"/>
+  <circle cx="184" cy="128" r="8" fill="#7dd3fc"/>
+  <circle cx="128" cy="170" r="8" fill="#6ee7b7"/>
+</svg>

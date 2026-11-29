@@ -1,0 +1,45 @@
+{% if site.kofi %}
+{% assign variant = include.variant | default: "site" %}
+<div class="support-card glass-card reveal" data-spotlight>
+  <div class="support-card-body">
+    <div class="support-card-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+        <line x1="6" y1="2" x2="6" y2="4"/>
+        <line x1="10" y1="2" x2="10" y2="4"/>
+        <line x1="14" y1="2" x2="14" y2="4"/>
+      </svg>
+    </div>
+
+    <div class="support-card-copy">
+      {% if variant == "app" %}
+        <span class="section-eyebrow support-eyebrow">Support Independent Development</span>
+        <h2 class="support-card-title">Keep DayTrellis Independent &amp; Ad-Free</h2>
+        <p class="support-card-desc">
+          DayTrellis is crafted independently with no ads, no trackers, and no data harvesting. If you enjoy the app and want to help cover Apple &amp; Google developer fees and ongoing updates, voluntary support on Ko-fi is genuinely appreciated.
+        </p>
+      {% else %}
+        <span class="section-eyebrow support-eyebrow">Support My Work</span>
+        <h2 class="support-card-title">Fuel Independent Apps &amp; Technical Writing</h2>
+        <p class="support-card-desc">
+          I build privacy-first mobile apps like DayTrellis and share Android engineering notes in my spare time. If my apps or articles have been useful to you, supporting my work on Ko-fi helps fund store fees, testing devices, and future releases.
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="support-card-action">
+    <a class="btn-kofi" href="{{ site.kofi }}" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+        <path d="M10 12.2c.6-.7 1.8-.6 2 .4.2-1 1.4-1.1 2-.4.5.6.3 1.7-.4 2.3L12 16l-1.6-1.5c-.7-.6-.9-1.7-.4-2.3Z"/>
+      </svg>
+      <span>Support on Ko-fi</span>
+      <svg class="btn-kofi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+    <span class="support-card-note">100% voluntary &middot; Secure checkout via ko-fi.com</span>
+  </div>
+</div>
+{% endif %}

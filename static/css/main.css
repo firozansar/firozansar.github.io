@@ -1404,6 +1404,23 @@ button {
   color: var(--text-muted);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
 .back-to-top {
   display: inline-flex;
   align-items: center;
@@ -1414,6 +1431,899 @@ button {
 
 .back-to-top:hover {
   color: var(--text);
+}
+
+/* Secondary Button
+-------------------------------------------------- */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--bg-surface-pill);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: 0.92rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-secondary:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background: var(--bg-surface-pill-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Hero Featured App Pill
+-------------------------------------------------- */
+.hero-feature-pill {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-emerald-border);
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-feature-pill strong {
+  color: var(--text);
+}
+
+.hero-feature-pill:hover {
+  color: var(--text);
+  border-color: var(--accent-emerald);
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.hero-feature-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Store Badges (Google Play & App Store)
+-------------------------------------------------- */
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: var(--bg-surface-pill);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+a.store-badge:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background: var(--bg-surface-pill-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.store-badge-soon {
+  opacity: 0.86;
+  cursor: default;
+  border-style: dashed;
+}
+
+.store-badge-icon {
+  color: var(--accent-sky);
+  flex-shrink: 0;
+}
+
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.store-badge-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.store-badge-main {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Homepage Featured DayTrellis Spotlight
+-------------------------------------------------- */
+.dt-spotlight {
+  padding: 0;
+}
+
+.dt-spotlight-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.9fr);
+  gap: 32px;
+  padding: 36px 40px 32px;
+  align-items: center;
+}
+
+.dt-spotlight-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.dt-spotlight-icon {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  box-shadow: var(--icon-shadow);
+  flex-shrink: 0;
+}
+
+.dt-pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-emerald-bg);
+  border: 1px solid var(--accent-emerald-border);
+  color: var(--accent-emerald-text);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  margin-bottom: 6px;
+}
+
+.dt-spotlight-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.dt-spotlight-lead {
+  margin: 0 0 18px;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.dt-spotlight-chips {
+  margin: 0 0 22px;
+}
+
+.dt-spotlight-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dt-spotlight-cta-box {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dt-spotlight-cta-note {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.dt-spotlight-btn {
+  justify-content: center;
+}
+
+.dt-spotlight-docs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 40px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.dt-spotlight-docs-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dt-spotlight-docs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.dt-doc-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  position: relative;
+}
+
+.dt-doc-link:hover {
+  color: var(--accent-sky);
+}
+
+/* DayTrellis Navigation Bar (Shared across /daytrellis/*)
+-------------------------------------------------- */
+.dt-page {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.dt-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 36px;
+  padding-right: 52px;
+}
+
+.dt-home-link {
+  margin-bottom: 0;
+}
+
+.dt-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-nav-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface-pill);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.dt-nav-pill:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.dt-nav-pill.is-active {
+  background: var(--accent-sky-bg);
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+/* DayTrellis Landing Page Hero & Phone Mockup
+-------------------------------------------------- */
+.dt-hero {
+  padding: 20px 0 48px;
+}
+
+.dt-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.85fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.dt-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dt-hero-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  box-shadow: var(--icon-shadow);
+}
+
+.dt-status-badge {
+  margin-bottom: 0;
+}
+
+.dt-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  background: var(--hero-title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dt-hero-lead {
+  margin: 16px 0 26px;
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+.dt-hero-badges {
+  margin-bottom: 22px;
+}
+
+.dt-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dt-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.dt-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dt-trust-item svg {
+  color: var(--accent-emerald);
+}
+
+/* Phone Mockup */
+.dt-phone-frame {
+  max-width: 310px;
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 36px;
+  border: 1px solid var(--border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.dt-phone-notch {
+  width: 96px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 2px auto 14px;
+}
+
+.dt-phone-screen {
+  padding: 18px 16px;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.dt-mock-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dt-mock-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-emerald);
+}
+
+.dt-mock-date {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dt-mock-chip {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-sky-bg);
+  border: 1px solid var(--accent-sky-border);
+  color: var(--accent-sky-text);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+}
+
+.dt-mock-progress {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.dt-mock-progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  margin-bottom: 8px;
+}
+
+.dt-mock-pct {
+  font-family: var(--font-mono);
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+.dt-mock-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.dt-mock-bar-fill {
+  width: 75%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gradient-accent);
+}
+
+.dt-mock-list {
+  display: grid;
+  gap: 9px;
+}
+
+.dt-mock-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.dt-mock-item.is-active {
+  border-color: var(--accent-sky-border);
+  background: var(--accent-sky-bg);
+}
+
+.dt-mock-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+}
+
+.dt-mock-item.is-done .dt-mock-check {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+}
+
+.dt-mock-item.is-active .dt-mock-check {
+  border-color: var(--accent-sky);
+}
+
+.dt-mock-item-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.dt-mock-item-text strong {
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.dt-mock-item-text span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.dt-section-compact {
+  padding: 64px 0;
+}
+
+/* Feature Grid & Docs Hub Grid */
+.dt-feature-grid,
+.dt-docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dt-feature-card,
+.dt-doc-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dt-doc-card {
+  color: inherit;
+}
+
+.dt-doc-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.dt-feature-icon,
+.dt-doc-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-emerald-bg);
+  border: 1px solid var(--accent-emerald-border);
+  color: var(--accent-emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.dt-feature-icon-sky {
+  background: var(--accent-sky-bg);
+  border-color: var(--accent-sky-border);
+  color: var(--accent-sky);
+}
+
+.dt-doc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dt-doc-card-head .dt-doc-card-icon {
+  margin-bottom: 0;
+}
+
+.dt-feature-title,
+.dt-doc-card-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dt-feature-desc,
+.dt-doc-card-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.dt-doc-card-desc {
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.dt-doc-card:hover .blog-read-more svg {
+  transform: translateX(4px);
+}
+
+/* Privacy Promise Banner */
+.dt-privacy-banner {
+  padding: 34px 38px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-color: var(--accent-emerald-border);
+}
+
+.dt-privacy-copy {
+  max-width: 600px;
+}
+
+.dt-privacy-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dt-privacy-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.dt-privacy-cta {
+  flex-shrink: 0;
+}
+
+/* Supporting Document Pages Layout & Prose
+-------------------------------------------------- */
+.dt-doc-shell {
+  padding-top: 32px;
+}
+
+.dt-doc-header {
+  margin-bottom: 26px;
+}
+
+.dt-doc-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dt-doc-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  box-shadow: var(--icon-shadow);
+  flex-shrink: 0;
+}
+
+.dt-doc-meta {
+  margin-bottom: 4px;
+}
+
+.dt-doc-subtitle {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 1.04rem;
+}
+
+.doc-body h2 {
+  font-size: 1.32rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-body h2:first-child {
+  margin-top: 0;
+}
+
+.doc-body ul {
+  padding-left: 22px;
+}
+
+.doc-body li {
+  margin-bottom: 8px;
+}
+
+.doc-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+.doc-callout {
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--accent-emerald-bg);
+  border: 1px solid var(--accent-emerald-border);
+  margin-bottom: 28px;
+}
+
+.doc-callout strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--accent-emerald-text);
+  margin-bottom: 6px;
+}
+
+.doc-callout p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.97rem;
+}
+
+/* Support Contact Card & FAQ Accordion */
+.support-contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.9fr);
+  gap: 24px;
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.support-contact-info h2 {
+  margin-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.support-contact-info p {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.support-checklist {
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.support-checklist-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-sky);
+  margin-bottom: 10px;
+}
+
+.support-checklist ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.support-checklist li {
+  margin-bottom: 6px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.faq-item {
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-trigger:hover .timeline-chevron {
+  background: var(--accent-sky-bg);
+  color: var(--text);
+}
+
+.faq-trigger[aria-expanded="true"] .timeline-chevron {
+  transform: rotate(180deg);
+  background: var(--accent-sky-bg);
+  color: var(--accent-sky);
+}
+
+.faq-answer {
+  padding: 0 20px 18px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.faq-answer p {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Changelog Entries */
+.changelog-entry {
+  padding: 6px 0;
+}
+
+.changelog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.changelog-version {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.changelog-platforms {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Doc Footer Navigation */
+.dt-doc-footer-nav {
+  margin-top: 28px;
+  padding: 22px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dt-doc-footer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.dt-doc-footer-text strong {
+  color: var(--text);
+  font-family: var(--font-display);
+}
+
+.dt-doc-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.88rem;
 }
 
 /* Responsive Adjustments
@@ -1433,6 +2343,35 @@ button {
   .about-card,
   .post-body {
     padding: 24px 22px;
+  }
+
+  .dt-spotlight-main,
+  .dt-hero-grid,
+  .dt-feature-grid,
+  .dt-docs-grid,
+  .support-contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .dt-spotlight-main {
+    padding: 26px 22px 24px;
+    gap: 22px;
+  }
+
+  .dt-spotlight-docs {
+    padding: 16px 22px;
+  }
+
+  .dt-topbar {
+    padding-right: 46px;
+  }
+
+  .dt-privacy-banner {
+    padding: 26px 22px;
+  }
+
+  .dt-doc-footer-nav {
+    padding: 20px 22px;
   }
 
   .apps-grid,

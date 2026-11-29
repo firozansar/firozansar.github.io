@@ -13,8 +13,23 @@ linkedin: firozansar
 facebook: firoz.ansari1
 youtube: FirozAnsari
 stackoverflow: users/1934633/firoz-ansari
+kofi: https://ko-fi.com/firozansari
+# Disqus
 # disqus: firozansar
 google_analytics: AW-981728270
+
+# DayTrellis App Settings
+# Add Google Play / App Store URLs once live to automatically activate store buttons
+daytrellis:
+  name: DayTrellis
+  tagline: "Structure your day, cultivate steady habits, and grow at your own pace — privately, on your device."
+  status: "Coming Soon"
+  platforms: "Android & iOS"
+  support_email: firozansar@outlook.com
+  android_url: ""
+  ios_url: ""
+  version: "1.0.0"
+  last_updated: "November 29, 2026"
 
 # Build settings
 highlighter: rouge

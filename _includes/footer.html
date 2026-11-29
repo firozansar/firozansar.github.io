@@ -1,6 +1,12 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <p class="footer-copy">© {{ site.time | date: "%Y" }} {{ site.author }}. All Rights Reserved.</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="{{ '/daytrellis/' | relative_url }}">DayTrellis</a>
+      <a href="{{ '/daytrellis/privacy/' | relative_url }}">Privacy</a>
+      <a href="{{ '/daytrellis/terms/' | relative_url }}">Terms</a>
+      <a href="{{ '/daytrellis/support/' | relative_url }}">Support</a>
+    </nav>
     <a href="#top" class="back-to-top" aria-label="Back to top">
       <span>Back to top</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>

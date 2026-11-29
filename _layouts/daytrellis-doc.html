@@ -1,0 +1,48 @@
+---
+layout: layout
+---
+
+<article class="post-shell dt-doc-shell">
+  <div class="container">
+    {% include daytrellis-nav.html %}
+
+    <header class="post-header dt-doc-header reveal">
+      <div class="dt-doc-brand">
+        <img src="{{ '/static/img/daytrellis-icon.svg' | relative_url }}" alt="{{ site.daytrellis.name }} icon" class="dt-doc-icon" width="44" height="44">
+        <div>
+          <div class="post-meta dt-doc-meta">
+            <span>{{ site.daytrellis.name }}</span>
+            <span class="meta-dot" aria-hidden="true">&middot;</span>
+            <span>{{ site.daytrellis.platforms }}</span>
+            {% if page.last_updated or site.daytrellis.last_updated %}
+              <span class="meta-dot" aria-hidden="true">&middot;</span>
+              <span>Updated {{ page.last_updated | default: site.daytrellis.last_updated }}</span>
+            {% endif %}
+          </div>
+          <h1 class="post-title">{{ page.doc_title | default: page.title }}</h1>
+        </div>
+      </div>
+      {% if page.subtitle %}
+        <p class="dt-doc-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+    </header>
+
+    <div class="post-body doc-body glass-card reveal">
+      {{ content }}
+    </div>
+
+    <aside class="dt-doc-footer-nav glass-card reveal" aria-label="More DayTrellis documents">
+      <div class="dt-doc-footer-text">
+        <strong>Need help with {{ site.daytrellis.name }}?</strong>
+        <span>Reach out anytime at <a href="mailto:{{ site.daytrellis.support_email }}?subject=DayTrellis%20Support">{{ site.daytrellis.support_email }}</a>.</span>
+      </div>
+      <div class="dt-doc-footer-links">
+        <a href="{{ '/daytrellis/' | relative_url }}">App Overview</a>
+        <a href="{{ '/daytrellis/privacy/' | relative_url }}">Privacy Policy</a>
+        <a href="{{ '/daytrellis/terms/' | relative_url }}">Terms of Service</a>
+        <a href="{{ '/daytrellis/support/' | relative_url }}">Support &amp; FAQ</a>
+        <a href="{{ '/daytrellis/changelog/' | relative_url }}">Changelog</a>
+      </div>
+    </aside>
+  </div>
+</article>
