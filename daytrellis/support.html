@@ -101,4 +101,20 @@ last_updated: "November 29, 2026"
       </div>
     </div>
   </div>
+
+  {% if site.kofi %}
+  <div class="faq-item">
+    <button type="button" class="faq-trigger" data-expand-target="faq-support-kofi" aria-expanded="false" aria-controls="faq-support-kofi">
+      <span>How can I support DayTrellis development?</span>
+      <span class="timeline-chevron" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+    </button>
+    <div class="expandable" id="faq-support-kofi" aria-hidden="true">
+      <div class="expandable-inner faq-answer">
+        <p>DayTrellis is developed independently with no ads or tracking. Sharing the app, leaving a store review once launched, or making an optional contribution via <a href="{{ site.kofi }}" target="_blank" rel="noopener noreferrer">Ko-fi</a> directly helps cover developer fees and ongoing improvements.</p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
 </div>

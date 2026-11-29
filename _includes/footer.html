@@ -6,6 +6,9 @@
       <a href="{{ '/daytrellis/privacy/' | relative_url }}">Privacy</a>
       <a href="{{ '/daytrellis/terms/' | relative_url }}">Terms</a>
       <a href="{{ '/daytrellis/support/' | relative_url }}">Support</a>
+      {% if site.kofi %}
+        <a href="{{ site.kofi }}" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      {% endif %}
     </nav>
     <a href="#top" class="back-to-top" aria-label="Back to top">
       <span>Back to top</span>
