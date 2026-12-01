@@ -935,8 +935,15 @@ button {
 
 .timeline-details p {
   margin: 0;
+}
+
+.timeline-details p:first-child {
   padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+
+.timeline-details p + p {
+  margin-top: 12px;
 }
 
 /* Writing & Travel Vlogs
@@ -949,7 +956,7 @@ button {
   margin-bottom: 0;
 }
 
-.story-group .app-group-title {
+.story-group > .app-group-title {
   margin-bottom: 18px;
 }
 

@@ -11,13 +11,13 @@ layout: layout
 
     <div class="hero-badge hero-anim" style="--delay: 90ms;">
       <span class="status-dot" aria-hidden="true"></span>
-      <span>Senior Android Developer &middot; 10+ Years</span>
+      <span>Senior Mobile Engineer &middot; 10+ Years</span>
     </div>
 
     <h1 class="hero-title hero-anim" style="--delay: 170ms;">{{ site.author }}</h1>
 
     <p class="hero-subtitle hero-anim" style="--delay: 250ms;">
-      Transforming ideas into dynamic, user-friendly Android applications that reach millions of users worldwide.
+      Building dynamic, user-friendly mobile apps that reach millions—grounded in deep Android expertise and exploring Kotlin Multiplatform (KMP).
     </p>
 
     <div class="hero-social hero-anim" style="--delay: 330ms;">
@@ -101,17 +101,18 @@ layout: layout
   <div class="container">
     <div class="section-head reveal">
       <span class="section-eyebrow">02 / About</span>
-      <h2 class="section-title">A Decade in Android</h2>
+      <h2 class="section-title">A Decade in Mobile Engineering</h2>
     </div>
 
     <div class="about-card glass-card reveal" data-spotlight>
       <p class="about-lead">
-        Welcome to my digital domain! I'm <strong>{{ site.author }}</strong>, a seasoned Android developer with a decade of journeying through the ever-evolving landscape of mobile application development. Over the years, I've transformed initial concepts into dynamic, user-friendly applications that have reached millions of users worldwide.
+        Welcome to my digital domain! I'm <strong>{{ site.author }}</strong>, a Senior Mobile Engineer with over a decade of experience—most deeply rooted in Android development—and now exploring Kotlin Multiplatform (KMP) to craft shared cross-platform experiences. Over the years, I've transformed concepts into dynamic, user-friendly applications reaching millions of users worldwide.
       </p>
 
       <div class="skill-chips" aria-label="Core skills">
         <span class="skill-chip">Android</span>
         <span class="skill-chip">Kotlin</span>
+        <span class="skill-chip">Kotlin Multiplatform</span>
         <span class="skill-chip">Jetpack</span>
         <span class="skill-chip">Firebase</span>
         <span class="skill-chip">SDK &amp; Libraries</span>
@@ -120,9 +121,9 @@ layout: layout
 
       <div class="expandable" id="aboutMore" aria-hidden="true">
         <div class="expandable-inner about-extra">
-          <p>My adventure began in the early days of Android, navigating through its initial complexities, and has evolved alongside its exponential growth and the introduction of cutting-edge technologies.</p>
-          <p>My expertise spans from mastering the fundamentals of Android development to harnessing the power of the latest frameworks and tools like Kotlin, Jetpack, and Firebase. I have a penchant for crafting applications that not only excel in functionality but also provide captivating user experiences. This journey has not only been about developing apps but also about continuously learning, adapting, and contributing to the community.</p>
-          <p>Through this website, I share insights from my 10-year voyage in the Android development realm—from published apps I'm particularly proud of, to technical notes, career highlights, and travel vlogs. Whether you're here to explore potential collaborations, learn from my experiences, or simply out of curiosity, feel free to explore and connect.</p>
+          <p>My adventure began in the early days of Android, navigating through its initial complexities, and has evolved alongside its exponential growth and the rise of modern mobile architectures.</p>
+          <p>My strongest foundation lies in native Android engineering—from mastering platform fundamentals to harnessing modern tools like Kotlin, Jetpack, and Firebase. Today, I'm building on that experience by exploring Kotlin Multiplatform (KMP) to share core logic and deliver consistent craftsmanship across Android and iOS. I have a penchant for crafting applications that not only excel in functionality but also provide captivating user experiences.</p>
+          <p>Through this website{% if site.medium %} and my articles on <a href="{{ site.medium }}" target="_blank" rel="noopener noreferrer">Medium</a>{% endif %}, I share insights from my 10+ year journey in mobile engineering—from published apps I'm particularly proud of, to technical notes, career highlights, and travel vlogs. Whether you're here to explore potential collaborations, learn from my experiences, or simply out of curiosity, feel free to explore and connect.</p>
         </div>
       </div>
 
@@ -267,6 +268,31 @@ layout: layout
       <article class="timeline-item reveal" style="--stagger: 0;">
         <div class="timeline-dot" aria-hidden="true"></div>
         <div class="timeline-card glass-card" data-spotlight>
+          <button type="button" class="timeline-trigger" data-expand-target="exp-netsupport" aria-expanded="false" aria-controls="exp-netsupport">
+            <div class="timeline-head">
+              <div>
+                <span class="timeline-type">Experience &middot; Current</span>
+                <h3 class="timeline-role">Senior Android Developer</h3>
+                <p class="timeline-org">NetSupport Ltd &middot; Peterborough (Remote)</p>
+              </div>
+              <span class="timeline-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
+            <p class="timeline-summary">Sole Android engineer across 7 NetSupport apps—modernizing legacy Java/XML codebases to Kotlin &amp; Jetpack Compose, architecting 247Connect Agent from scratch, and migrating Classroom.cloud Student.</p>
+          </button>
+          <div class="expandable" id="exp-netsupport" aria-hidden="true">
+            <div class="expandable-inner timeline-details">
+              <p>Serving as the sole engineer accountable for end-to-end feature development and maintenance across 7 NetSupport Android applications. Key efforts include successfully modernizing a major portion of the codebase from legacy Java and XML views to Kotlin and Jetpack Compose.</p>
+              <p>Key achievements encompass architecting and building the 247Connect Agent app from the ground up using Kotlin and Compose, including integrating Accessibility-based remote control capabilities. Additionally, migrated the Classroom.cloud Student app to Kotlin and Compose, delivering core browser features, safeguarding phrase monitoring, and related functionalities.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-item reveal" style="--stagger: 1;">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card glass-card" data-spotlight>
           <button type="button" class="timeline-trigger" data-expand-target="exp-ctm" aria-expanded="false" aria-controls="exp-ctm">
             <div class="timeline-head">
               <div>
@@ -288,7 +314,7 @@ layout: layout
         </div>
       </article>
 
-      <article class="timeline-item reveal" style="--stagger: 1;">
+      <article class="timeline-item reveal" style="--stagger: 2;">
         <div class="timeline-dot" aria-hidden="true"></div>
         <div class="timeline-card glass-card" data-spotlight>
           <button type="button" class="timeline-trigger" data-expand-target="exp-stagecoach" aria-expanded="false" aria-controls="exp-stagecoach">
@@ -312,7 +338,7 @@ layout: layout
         </div>
       </article>
 
-      <article class="timeline-item reveal" style="--stagger: 2;">
+      <article class="timeline-item reveal" style="--stagger: 3;">
         <div class="timeline-dot timeline-dot-edu" aria-hidden="true"></div>
         <div class="timeline-card glass-card" data-spotlight>
           <button type="button" class="timeline-trigger" data-expand-target="edu-mmu" aria-expanded="false" aria-controls="edu-mmu">
@@ -355,7 +381,15 @@ layout: layout
 
     <!-- Technical Blog -->
     <div class="story-group" data-story-group="blog">
-      <h3 class="app-group-title reveal">Technical Blog</h3>
+      <div class="app-group-header reveal">
+        <h3 class="app-group-title">Technical Blog</h3>
+        {% if site.medium %}
+          <a class="group-ext-link" href="{{ site.medium }}" target="_blank" rel="noopener noreferrer">
+            <span>More on Medium</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        {% endif %}
+      </div>
       <div class="post-cards">
         {% for post in site.posts %}
           <a class="blog-card glass-card reveal" data-spotlight href="{{ post.url | relative_url }}">

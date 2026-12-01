@@ -4,7 +4,7 @@ baseurl: ""
 url: "https://www.firozansari.info"
 # User settings
 author: Firoz Ansari
-description: Personal Website
+description: Senior Mobile Engineer with deep Android expertise, exploring Kotlin Multiplatform (KMP).
 avatar: profile.png
 email: firozansar@outlook.com
 github: firozansar
@@ -13,6 +13,7 @@ linkedin: firozansar
 facebook: firoz.ansari1
 youtube: FirozAnsari
 stackoverflow: users/1934633/firoz-ansari
+medium: https://medium.com/@firozansar
 kofi: https://ko-fi.com/firozansari
 # Disqus
 # disqus: firozansar
