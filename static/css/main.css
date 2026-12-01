@@ -987,10 +987,30 @@ button {
   margin-bottom: 12px;
 }
 
+.blog-meta-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .blog-date {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.blog-latest-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--accent-sky-bg);
+  border: 1px solid var(--accent-sky-border);
+  color: var(--accent-sky-text);
 }
 
 .tag-list {

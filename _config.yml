@@ -14,6 +14,7 @@ facebook: firoz.ansari1
 youtube: FirozAnsari
 stackoverflow: users/1934633/firoz-ansari
 medium: https://medium.com/@firozansar
+medium_feed: https://medium.com/feed/@firozansar
 kofi: https://ko-fi.com/firozansari
 # Disqus
 # disqus: firozansar
@@ -46,6 +47,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - scripts
   - vendor
   - .DS_Store
 

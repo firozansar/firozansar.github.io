@@ -214,13 +214,352 @@
   });
 
   // 7. Subtle cursor-follow spotlight on desktop cards
-  if (window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('[data-spotlight]').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', e.clientX - rect.left + 'px');
-        card.style.setProperty('--my', e.clientY - rect.top + 'px');
-      });
+  const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const attachSpotlight = (card) => {
+    if (!hasFinePointer || !card || card.dataset.spotlightBound === '1') return;
+    card.dataset.spotlightBound = '1';
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', e.clientX - rect.left + 'px');
+      card.style.setProperty('--my', e.clientY - rect.top + 'px');
     });
+  };
+  if (hasFinePointer) {
+    document.querySelectorAll('[data-spotlight]').forEach(attachSpotlight);
+  }
+
+  // 8. Dynamic Medium articles (merges live RSS feed with static archive, newest on top)
+  const mediumContainer = document.getElementById('mediumPosts');
+  if (mediumContainer && typeof window.fetch === 'function') {
+    const feedUrl = mediumContainer.getAttribute('data-medium-feed');
+    const blogCountEl = document.getElementById('blogCount');
+    const baselineScript = document.getElementById('mediumPostsData');
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    const TAG_OVERRIDES = {
+      ai: 'AI',
+      ml: 'ML',
+      llm: 'LLM',
+      llms: 'LLMs',
+      ios: 'iOS',
+      kmp: 'KMP',
+      api: 'API',
+      apis: 'APIs',
+      sdk: 'SDK',
+      ui: 'UI',
+      ux: 'UX',
+      'ci-cd': 'CI/CD',
+      devops: 'DevOps',
+      'kotlin-multiplatform': 'Kotlin Multiplatform',
+      'jetpack-compose': 'Jetpack Compose',
+      graphql: 'GraphQL',
+      sql: 'SQL',
+      nosql: 'NoSQL'
+    };
+
+    const normalizeSpace = (str) => String(str || '').replace(/\s+/g, ' ').trim();
+
+    const truncateWords = (text, maxWords) => {
+      const words = normalizeSpace(text).split(' ').filter(Boolean);
+      if (words.length <= maxWords) return words.join(' ');
+      return words.slice(0, maxWords).join(' ').replace(/[.,;:-]+$/, '') + '…';
+    };
+
+    const parseMediumDate = (raw) => {
+      const str = String(raw || '').trim();
+      if (!str) return null;
+      const normalized = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}$/.test(str)
+        ? str.replace(/\s+/, 'T') + 'Z'
+        : str;
+      const d = new Date(normalized);
+      return Number.isNaN(d.getTime()) ? null : d;
+    };
+
+    const formatDisplayDate = (isoDate) => {
+      const d = parseMediumDate(isoDate);
+      if (!d) return '';
+      try {
+        return new Intl.DateTimeFormat('en-US', {
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }).format(d);
+      } catch (e) {
+        return d.toDateString();
+      }
+    };
+
+    const sanitizeHttpUrl = (rawUrl) => {
+      try {
+        const parsed = new URL(String(rawUrl || '').trim());
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+        parsed.searchParams.delete('source');
+        return parsed.toString();
+      } catch (e) {
+        return '';
+      }
+    };
+
+    const extractPostId = (guid, url) => {
+      const guidMatch = String(guid || '').match(/\/p\/([a-f0-9]+)/i);
+      if (guidMatch) return guidMatch[1].toLowerCase();
+      const slugMatch = String(url || '').match(/-([a-f0-9]{8,})(?:$|\?)/i);
+      if (slugMatch) return slugMatch[1].toLowerCase();
+      return url;
+    };
+
+    const formatTag = (raw) => {
+      const cleaned = String(raw || '').trim().toLowerCase();
+      if (!cleaned) return '';
+      if (TAG_OVERRIDES[cleaned]) return TAG_OVERRIDES[cleaned];
+      return cleaned
+        .replace(/_/g, '-')
+        .split('-')
+        .filter(Boolean)
+        .map((part) => TAG_OVERRIDES[part] || part.charAt(0).toUpperCase() + part.slice(1))
+        .join(' ');
+    };
+
+    const extractExcerpt = (htmlStr, title) => {
+      if (!htmlStr || typeof DOMParser === 'undefined') return '';
+      try {
+        const doc = new DOMParser().parseFromString(String(htmlStr), 'text/html');
+        doc.querySelectorAll('.medium-feed-link, .medium-feed-image, figure, figcaption, pre, code, script, style')
+          .forEach((node) => node.remove());
+
+        const snippetEl = doc.querySelector('.medium-feed-snippet');
+        if (snippetEl && normalizeSpace(snippetEl.textContent)) {
+          return truncateWords(snippetEl.textContent, 30);
+        }
+
+        const normTitle = normalizeSpace(title).toLowerCase().replace(/[?.!]+$/, '');
+        const paragraphs = Array.from(doc.querySelectorAll('p'))
+          .map((p) => normalizeSpace(p.textContent))
+          .filter((txt) => txt && !txt.toLowerCase().startsWith('continue reading on medium'));
+
+        const chosen = [];
+        for (let i = 0; i < paragraphs.length; i += 1) {
+          const text = paragraphs[i];
+          if (!chosen.length && text.toLowerCase().replace(/[?.!]+$/, '') === normTitle) {
+            continue;
+          }
+          chosen.push(text);
+          if (chosen.join(' ').split(' ').length >= 28) break;
+        }
+
+        if (!chosen.length && paragraphs.length) {
+          chosen.push(paragraphs[0]);
+        }
+        return truncateWords(chosen.join(' '), 28);
+      } catch (e) {
+        return '';
+      }
+    };
+
+    const createExternalIcon = () => {
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('width', '15');
+      svg.setAttribute('height', '15');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6');
+      const polyline = document.createElementNS(SVG_NS, 'polyline');
+      polyline.setAttribute('points', '15 3 21 3 21 9');
+      const line = document.createElementNS(SVG_NS, 'line');
+      line.setAttribute('x1', '10');
+      line.setAttribute('y1', '14');
+      line.setAttribute('x2', '21');
+      line.setAttribute('y2', '3');
+
+      svg.appendChild(path);
+      svg.appendChild(polyline);
+      svg.appendChild(line);
+      return svg;
+    };
+
+    const createBlogCard = (post, index) => {
+      const link = document.createElement('a');
+      link.className = 'blog-card glass-card reveal is-visible';
+      link.setAttribute('data-spotlight', '');
+      link.style.setProperty('--stagger', String(index));
+      link.href = post.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      const top = document.createElement('div');
+      top.className = 'blog-card-top';
+
+      const metaLeft = document.createElement('div');
+      metaLeft.className = 'blog-meta-left';
+
+      const timeEl = document.createElement('time');
+      timeEl.className = 'blog-date';
+      timeEl.setAttribute('datetime', post.date);
+      timeEl.textContent = formatDisplayDate(post.date);
+      metaLeft.appendChild(timeEl);
+
+      if (index === 0) {
+        const badge = document.createElement('span');
+        badge.className = 'blog-latest-badge';
+        badge.textContent = 'Latest';
+        metaLeft.appendChild(badge);
+      }
+
+      top.appendChild(metaLeft);
+
+      const tagList = document.createElement('div');
+      tagList.className = 'tag-list';
+      (post.tags || []).slice(0, 4).forEach((tag) => {
+        const pill = document.createElement('span');
+        pill.className = 'tag-pill';
+        pill.textContent = tag;
+        tagList.appendChild(pill);
+      });
+      top.appendChild(tagList);
+
+      const titleEl = document.createElement('h4');
+      titleEl.className = 'blog-card-title';
+      titleEl.textContent = post.title;
+
+      const excerptEl = document.createElement('p');
+      excerptEl.className = 'blog-card-excerpt';
+      excerptEl.textContent = post.excerpt || '';
+
+      const readMore = document.createElement('span');
+      readMore.className = 'blog-read-more';
+      const readLabel = document.createElement('span');
+      readLabel.textContent = 'Read on Medium';
+      readMore.appendChild(readLabel);
+      readMore.appendChild(createExternalIcon());
+
+      link.appendChild(top);
+      link.appendChild(titleEl);
+      if (post.excerpt) link.appendChild(excerptEl);
+      link.appendChild(readMore);
+
+      attachSpotlight(link);
+      return link;
+    };
+
+    const postsSignature = (list) =>
+      list.map((p) => [p.id, p.title, p.date, p.url].join('|')).join('\n');
+
+    let baselinePosts = [];
+    if (baselineScript) {
+      try {
+        const parsed = JSON.parse(baselineScript.textContent || '[]');
+        if (Array.isArray(parsed)) baselinePosts = parsed;
+      } catch (e) {}
+    }
+
+    const mergeAndRender = (liveItems) => {
+      if (!Array.isArray(liveItems) || !liveItems.length) return;
+
+      const byId = new Map();
+      baselinePosts.forEach((post) => {
+        const cleanUrl = sanitizeHttpUrl(post.url);
+        if (!cleanUrl || !post.title) return;
+        const id = String(post.id || extractPostId('', cleanUrl)).toLowerCase();
+        byId.set(id, {
+          id: id,
+          title: normalizeSpace(post.title),
+          url: cleanUrl,
+          date: post.date,
+          excerpt: post.excerpt || '',
+          tags: Array.isArray(post.tags) ? post.tags : []
+        });
+      });
+
+      liveItems.forEach((item) => {
+        const title = normalizeSpace(item.title);
+        const url = sanitizeHttpUrl(item.link);
+        const parsedDate = parseMediumDate(item.pubDate);
+        if (!title || !url || !parsedDate) return;
+
+        const id = extractPostId(item.guid, url);
+        const existing = byId.get(id);
+        const excerpt = extractExcerpt(item.description || item.content, title) || (existing && existing.excerpt) || '';
+
+        const seenTags = new Set();
+        const tags = [];
+        (Array.isArray(item.categories) ? item.categories : []).forEach((rawTag) => {
+          const formatted = formatTag(rawTag);
+          if (formatted && !seenTags.has(formatted.toLowerCase())) {
+            seenTags.add(formatted.toLowerCase());
+            tags.push(formatted);
+          }
+        });
+
+        byId.set(id, {
+          id: id,
+          title: title,
+          url: url,
+          date: parsedDate.toISOString().replace(/\.\d{3}Z$/, 'Z'),
+          excerpt: excerpt,
+          tags: tags.length ? tags : (existing ? existing.tags : [])
+        });
+      });
+
+      const merged = Array.from(byId.values()).sort((a, b) => {
+        const ta = (parseMediumDate(a.date) || new Date(0)).getTime();
+        const tb = (parseMediumDate(b.date) || new Date(0)).getTime();
+        return tb - ta;
+      });
+
+      if (blogCountEl) {
+        blogCountEl.textContent = String(merged.length);
+      }
+
+      if (postsSignature(merged) === postsSignature(baselinePosts)) {
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      merged.forEach((post, idx) => {
+        fragment.appendChild(createBlogCard(post, idx));
+      });
+      mediumContainer.replaceChildren(fragment);
+    };
+
+    if (feedUrl) {
+      const cacheKey = 'mediumFeedCache:v1:' + feedUrl;
+      let cachedItems = null;
+      try {
+        const rawCache = sessionStorage.getItem(cacheKey);
+        if (rawCache) {
+          const parsedCache = JSON.parse(rawCache);
+          if (parsedCache && Date.now() - parsedCache.ts < CACHE_TTL_MS && Array.isArray(parsedCache.items)) {
+            cachedItems = parsedCache.items;
+          }
+        }
+      } catch (e) {}
+
+      if (cachedItems) {
+        mergeAndRender(cachedItems);
+      } else {
+        const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
+        fetch(apiUrl, { headers: { Accept: 'application/json' } })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (!data || data.status !== 'ok' || !Array.isArray(data.items)) return;
+            try {
+              sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items: data.items }));
+            } catch (e) {}
+            mergeAndRender(data.items);
+          })
+          .catch(() => {
+            // Static Jekyll-rendered Medium posts remain visible on network/API failure
+          });
+      }
+    }
   }
 })();

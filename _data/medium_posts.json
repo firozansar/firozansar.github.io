@@ -1,0 +1,41 @@
+[
+  {
+    "id": "21e0e1226c6c",
+    "title": "The Local-First AI Router: Architecting Hybrid Cloud/On-Device Fallback Pipelines on Mobile",
+    "url": "https://medium.com/@firozansar/the-local-first-ai-router-architecting-hybrid-cloud-on-device-fallback-pipelines-on-mobile-21e0e1226c6c",
+    "date": "2026-12-01T07:54:13Z",
+    "excerpt": "Most mobile teams shipping generative AI features end up trapped in a false dichotomy.",
+    "tags": [
+      "Mobile",
+      "Software Engineering",
+      "Software Development",
+      "Artificial Intelligence",
+      "Android"
+    ]
+  },
+  {
+    "id": "308a65a67fe6",
+    "title": "Did AI Just Break Internet Encryption? What the Riemann Hypothesis Breakthrough Really Means",
+    "url": "https://medium.com/@firozansar/did-ai-just-break-internet-encryption-what-the-riemann-hypothesis-breakthrough-really-means-308a65a67fe6",
+    "date": "2026-11-29T11:02:53Z",
+    "excerpt": "In November 2026, headlines exploded with news that an artificial intelligence system helped solve the Riemann Hypothesis — a legendary, 167-year-old math puzzle. Because modern internet security relies…",
+    "tags": [
+      "Encryption",
+      "Cybersecurity",
+      "Mathematics",
+      "Technology",
+      "AI"
+    ]
+  },
+  {
+    "id": "3c8fe80c5da5",
+    "title": "Swift Struct equivalent in Kotlin",
+    "url": "https://medium.com/@firozansar/swift-struct-equivalent-in-kotlin-3c8fe80c5da5",
+    "date": "2022-02-19T18:14:52Z",
+    "excerpt": "What is the best possible equivalent of Swift Struct in Kotlin? Until recently I have used data class in Kotlin whenever I need to convert a Swift struct…",
+    "tags": [
+      "Swift",
+      "Kotlin"
+    ]
+  }
+]

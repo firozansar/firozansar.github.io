@@ -373,9 +373,10 @@ layout: layout
       <h2 class="section-title">Notes &amp; Travel Films</h2>
     </div>
 
+    {% assign medium_posts = site.data.medium_posts | sort: "date" | reverse %}
     <div class="stories-tabs reveal" role="tablist" aria-label="Stories view">
       <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-story-tab="all">All</button>
-      <button type="button" class="filter-pill" role="tab" aria-selected="false" data-story-tab="blog">Technical Blog</button>
+      <button type="button" class="filter-pill" role="tab" aria-selected="false" data-story-tab="blog">Technical Blog <span class="pill-count" id="blogCount">{{ medium_posts | size }}</span></button>
       <button type="button" class="filter-pill" role="tab" aria-selected="false" data-story-tab="vlogs">Travel Vlog <span class="pill-count">4</span></button>
     </div>
 
@@ -385,31 +386,37 @@ layout: layout
         <h3 class="app-group-title">Technical Blog</h3>
         {% if site.medium %}
           <a class="group-ext-link" href="{{ site.medium }}" target="_blank" rel="noopener noreferrer">
-            <span>More on Medium</span>
+            <span>All on Medium</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
         {% endif %}
       </div>
-      <div class="post-cards">
-        {% for post in site.posts %}
-          <a class="blog-card glass-card reveal" data-spotlight href="{{ post.url | relative_url }}">
+      <div class="post-cards" id="mediumPosts" data-medium-feed="{{ site.medium_feed | default: 'https://medium.com/feed/@firozansar' }}">
+        {% for post in medium_posts %}
+          <a class="blog-card glass-card reveal" data-spotlight style="--stagger: {{ forloop.index0 }};" href="{{ post.url }}" target="_blank" rel="noopener noreferrer">
             <div class="blog-card-top">
-              <time class="blog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %e, %Y" }}</time>
+              <div class="blog-meta-left">
+                <time class="blog-date" datetime="{{ post.date }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+                {% if forloop.first %}
+                  <span class="blog-latest-badge">Latest</span>
+                {% endif %}
+              </div>
               <div class="tag-list">
-                {% for tag in post.tags %}
+                {% for tag in post.tags limit: 4 %}
                   <span class="tag-pill">{{ tag }}</span>
                 {% endfor %}
               </div>
             </div>
             <h4 class="blog-card-title">{{ post.title }}</h4>
-            <p class="blog-card-excerpt">{{ post.content | strip_html | normalize_whitespace | truncatewords: 28 }}</p>
+            <p class="blog-card-excerpt">{{ post.excerpt }}</p>
             <span class="blog-read-more">
-              <span>Read article</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <span>Read on Medium</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </span>
           </a>
         {% endfor %}
       </div>
+      <script type="application/json" id="mediumPostsData">{{ medium_posts | jsonify | replace: '</', '<\/' }}</script>
     </div>
 
     <!-- Travel Vlog -->
