@@ -47,6 +47,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - docs
   - scripts
   - vendor
   - .DS_Store
