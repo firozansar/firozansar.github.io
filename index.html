@@ -1,501 +1,121 @@
 ---
 layout: layout
+description: "Technical articles and engineering essays by Firoz Ansari covering Android, Kotlin Multiplatform (KMP), mobile AI architecture, and modern software development."
 ---
 
-<!-- HERO -->
-<section class="hero" aria-label="Introduction">
-  <div class="container hero-inner">
-    <div class="avatar-ring hero-anim" style="--delay: 0ms;">
-      <img class="avatar-img" src="{{ '/static/img/' | append: site.avatar | relative_url }}" alt="{{ site.author }}" width="160" height="160">
-    </div>
+{% assign medium_posts = site.data.medium_posts | sort: "date" | reverse %}
+{% assign all_tags = "" | split: "" %}
+{% for post in medium_posts %}
+  {% for tag in post.tags %}
+    {% unless all_tags contains tag %}
+      {% assign all_tags = all_tags | push: tag %}
+    {% endunless %}
+  {% endfor %}
+{% endfor %}
 
-    <div class="hero-badge hero-anim" style="--delay: 90ms;">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>Senior Mobile Engineer &middot; 10+ Years</span>
-    </div>
-
-    <h1 class="hero-title hero-anim" style="--delay: 170ms;">{{ site.author }}</h1>
-
-    <p class="hero-subtitle hero-anim" style="--delay: 250ms;">
-      Building dynamic, user-friendly mobile apps that reach millions—grounded in deep Android expertise and exploring Kotlin Multiplatform (KMP).
-    </p>
-
-    <div class="hero-social hero-anim" style="--delay: 330ms;">
-      {% include social.html %}
-    </div>
-
-    <a href="#daytrellis" class="hero-feature-pill hero-anim" style="--delay: 400ms;">
-      <img src="{{ '/static/img/daytrellis-icon.svg' | relative_url }}" alt="" class="hero-feature-icon" width="22" height="22" aria-hidden="true">
-      <span>Featured App: <strong>{{ site.daytrellis.name }}</strong> &middot; {{ site.daytrellis.platforms }}</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-
-    <a href="#daytrellis" class="scroll-cue hero-anim" style="--delay: 480ms;" aria-label="Scroll to explore">
-      <span>Scroll to explore</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- FEATURED APP: DAYTRELLIS -->
-<section id="daytrellis" class="section">
+<!-- EDITORIAL ARTICLES HEADER -->
+<section class="articles-hero" aria-label="Articles introduction">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow">01 / Featured App</span>
-      <h2 class="section-title">Introducing {{ site.daytrellis.name }}</h2>
-      <p class="section-desc">My upcoming independent mobile app for Android and iOS—built for calm daily structure and complete on-device privacy.</p>
-    </div>
-
-    <div class="dt-spotlight glass-card reveal" data-spotlight>
-      <div class="dt-spotlight-main">
-        <div class="dt-spotlight-left">
-          <div class="dt-spotlight-brand">
-            <img src="{{ '/static/img/daytrellis-icon.svg' | relative_url }}" alt="DayTrellis app icon" class="dt-spotlight-icon" width="84" height="84">
-            <div>
-              <span class="dt-pill-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>{{ site.daytrellis.status }} &middot; {{ site.daytrellis.platforms }}</span>
-              </span>
-              <h3 class="dt-spotlight-name">{{ site.daytrellis.name }}</h3>
-            </div>
-          </div>
-
-          <p class="dt-spotlight-lead">{{ site.daytrellis.tagline }}</p>
-
-          <div class="skill-chips dt-spotlight-chips" aria-label="DayTrellis highlights">
-            <span class="skill-chip">Android &amp; iOS</span>
-            <span class="skill-chip">100% On-Device</span>
-            <span class="skill-chip">No Account Needed</span>
-            <span class="skill-chip">Offline-First</span>
-          </div>
-
-          {% include daytrellis-badges.html %}
-        </div>
-
-        <div class="dt-spotlight-right">
-          <div class="dt-spotlight-cta-box">
-            <p class="dt-spotlight-cta-note">Explore the dedicated DayTrellis app page, request early access, or review official app store documentation.</p>
-            <a href="{{ '/daytrellis/' | relative_url }}" class="btn-primary dt-spotlight-btn">
-              <span>Explore DayTrellis</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
-        </div>
+    <div class="articles-hero-inner">
+      <div class="articles-eyebrow-row hero-anim" style="--delay: 0ms;">
+        <span class="hero-badge articles-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Technical Writing &amp; Essays</span>
+        </span>
+        <span class="articles-count-chip">
+          <strong id="blogCount">{{ medium_posts | size }}</strong>
+          <span id="blogCountLabel">{% if medium_posts.size == 1 %}Article{% else %}Articles{% endif %}</span>
+        </span>
       </div>
 
-      <div class="dt-spotlight-docs" aria-label="DayTrellis supporting documents">
-        <span class="dt-spotlight-docs-label">Supporting Docs</span>
-        <div class="dt-spotlight-docs-links">
-          <a href="{{ '/daytrellis/privacy/' | relative_url }}" class="dt-doc-link">Privacy Policy</a>
-          <a href="{{ '/daytrellis/terms/' | relative_url }}" class="dt-doc-link">Terms of Service</a>
-          <a href="{{ '/daytrellis/support/' | relative_url }}" class="dt-doc-link">Support &amp; FAQ</a>
-          <a href="{{ '/daytrellis/changelog/' | relative_url }}" class="dt-doc-link">Release Notes</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      <h1 class="articles-title hero-anim" style="--delay: 80ms;">Articles</h1>
 
-<!-- ABOUT / STORY -->
-<section id="about" class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow">02 / About</span>
-      <h2 class="section-title">A Decade in Mobile Engineering</h2>
-    </div>
-
-    <div class="about-card glass-card reveal" data-spotlight>
-      <p class="about-lead">
-        Welcome to my digital domain! I'm <strong>{{ site.author }}</strong>, a Senior Mobile Engineer with over a decade of experience—most deeply rooted in Android development—and now exploring Kotlin Multiplatform (KMP) to craft shared cross-platform experiences. Over the years, I've transformed concepts into dynamic, user-friendly applications reaching millions of users worldwide.
+      <p class="articles-lead hero-anim" style="--delay: 150ms;">
+        Engineering notes and deep dives by <strong>{{ site.author }}</strong> on Android architecture, Kotlin Multiplatform, on-device AI, and emerging technology.
       </p>
 
-      <div class="skill-chips" aria-label="Core skills">
-        <span class="skill-chip">Android</span>
-        <span class="skill-chip">Kotlin</span>
-        <span class="skill-chip">Kotlin Multiplatform</span>
-        <span class="skill-chip">Jetpack</span>
-        <span class="skill-chip">Firebase</span>
-        <span class="skill-chip">SDK &amp; Libraries</span>
-        <span class="skill-chip">CI/CD</span>
-      </div>
-
-      <div class="expandable" id="aboutMore" aria-hidden="true">
-        <div class="expandable-inner about-extra">
-          <p>My adventure began in the early days of Android, navigating through its initial complexities, and has evolved alongside its exponential growth and the rise of modern mobile architectures.</p>
-          <p>My strongest foundation lies in native Android engineering—from mastering platform fundamentals to harnessing modern tools like Kotlin, Jetpack, and Firebase. Today, I'm building on that experience by exploring Kotlin Multiplatform (KMP) to share core logic and deliver consistent craftsmanship across Android and iOS. I have a penchant for crafting applications that not only excel in functionality but also provide captivating user experiences.</p>
-          <p>Through this website{% if site.medium %} and my articles on <a href="{{ site.medium }}" target="_blank" rel="noopener noreferrer">Medium</a>{% endif %}, I share insights from my 10+ year journey in mobile engineering—from published apps I'm particularly proud of, to technical notes, career highlights, and travel vlogs. Whether you're here to explore potential collaborations, learn from my experiences, or simply out of curiosity, feel free to explore and connect.</p>
-        </div>
-      </div>
-
-      <button type="button" class="text-toggle" data-expand-target="aboutMore" aria-expanded="false" aria-controls="aboutMore">
-        <span class="toggle-label-closed">Read full story</span>
-        <span class="toggle-label-open">Show less</span>
-        <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- PUBLISHED APPS -->
-<section id="apps" class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow">03 / Published Apps</span>
-      <h2 class="section-title">Android Apps on Google Play</h2>
-      <p class="section-desc">Apps built and shipped with my contribution—featuring the NetSupport Ltd suite and major UK consumer apps.</p>
-    </div>
-
-    <div class="filter-bar reveal" role="tablist" aria-label="Filter apps by publisher">
-      <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-app-filter="all">All <span class="pill-count">10</span></button>
-      <button type="button" class="filter-pill" role="tab" aria-selected="false" data-app-filter="netsupport">NetSupport Ltd <span class="pill-count">7</span></button>
-      <button type="button" class="filter-pill" role="tab" aria-selected="false" data-app-filter="other">Other Apps <span class="pill-count">3</span></button>
-    </div>
-
-    <!-- NetSupport Ltd Group (always displayed first / above other apps) -->
-    <div class="app-group" data-app-group="netsupport">
-      <div class="app-group-header reveal">
-        <h3 class="app-group-title">NetSupport Ltd</h3>
-        <a class="group-ext-link" href="https://play.google.com/store/apps/developer?id=NetSupport+Ltd&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <span>Developer Page</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <div class="articles-hero-links hero-anim" style="--delay: 220ms;">
+        <a href="{{ '/about/' | relative_url }}" class="btn-secondary articles-action-btn">
+          <img class="btn-avatar" src="{{ '/static/img/' | append: site.avatar | relative_url }}" alt="" width="20" height="20" aria-hidden="true">
+          <span>About {{ site.author }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-      </div>
-
-      <div class="apps-grid">
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 0;" href="https://play.google.com/store/apps/details?id=com.netsupportsoftware.android.cic&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/netsupport/classroom-cloud-student.png' | relative_url }}" alt="classroom.cloud Student" class="app-icon app-icon-rounded" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">classroom.cloud Student</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 1;" href="https://play.google.com/store/apps/details?id=com.netsupportsoftware.manager.client&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/netsupport/netsupport-manager-client.png' | relative_url }}" alt="NetSupport Manager Client" class="app-icon app-icon-rounded" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">NetSupport Manager Client</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 2;" href="https://play.google.com/store/apps/details?id=com.netsupportsoftware.manager&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/netsupport/netsupport-manager-control.png' | relative_url }}" alt="NetSupport Manager Control" class="app-icon app-icon-rounded" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">NetSupport Manager Control</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 3;" href="https://play.google.com/store/apps/details?id=com.netsupport.android.dna&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/netsupport/netsupport-dna-browser.png' | relative_url }}" alt="NetSupport DNA Browser" class="app-icon app-icon-rounded" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">NetSupport DNA Browser</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 4;" href="https://play.google.com/store/apps/details?id=com.netsupportsoftware.school.tutor&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/netsupport/netsupport-school-tutor.png' | relative_url }}" alt="NetSupport School Tutor" class="app-icon app-icon-rounded" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">NetSupport School Tutor</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 5;" href="https://play.google.com/store/apps/details?id=com.netsupportsoftware.school.student&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/netsupport/netsupport-school-student.png' | relative_url }}" alt="NetSupport School Student" class="app-icon app-icon-rounded" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">NetSupport School Student</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 6;" href="https://play.google.com/store/apps/details?id=com.netsupportsoftware.c247agent&hl=en_GB" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/netsupport/247connect-agent.png' | relative_url }}" alt="247connect Agent" class="app-icon app-icon-rounded" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">247connect Agent</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Other Published Apps (below NetSupport Ltd) -->
-    <div class="app-group" data-app-group="other">
-      <div class="app-group-header reveal">
-        <h3 class="app-group-title">Other Published Apps</h3>
-      </div>
-
-      <div class="apps-grid apps-grid-3">
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 0;" href="https://play.google.com/store/apps/details?id=com.ctm.cinema&hl=en&gl=UK" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/CTM.png' | relative_url }}" alt="Meerkat App" class="app-icon" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">Meerkat App</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 1;" href="https://play.google.com/store/apps/details?id=com.stagecoach.stagecoachbus&hl=en_GB&gl=UK" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/SC.png' | relative_url }}" alt="Stagecoach Bus App" class="app-icon" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">Stagecoach Bus App</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-
-        <a class="app-card glass-card reveal" data-spotlight style="--stagger: 2;" href="https://play.google.com/store/apps/details?id=uk.co.topcashback.topcashback&hl=en_GB&gl=UK" target="_blank" rel="noopener noreferrer">
-          <div class="app-icon-wrap">
-            <img src="{{ '/static/img/TCB.png' | relative_url }}" alt="TopCashback App" class="app-icon" loading="lazy" width="92" height="92">
-          </div>
-          <span class="app-name">TopCashback App</span>
-          <span class="app-cta">Google Play &rarr;</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE & EDUCATION -->
-<section id="experience" class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow">04 / Experience &amp; Education</span>
-      <h2 class="section-title">Career Highlights</h2>
-      <p class="section-desc">Select any milestone below to reveal full details.</p>
-    </div>
-
-    <div class="timeline">
-      <article class="timeline-item reveal" style="--stagger: 0;">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-card glass-card" data-spotlight>
-          <button type="button" class="timeline-trigger" data-expand-target="exp-netsupport" aria-expanded="false" aria-controls="exp-netsupport">
-            <div class="timeline-head">
-              <div>
-                <span class="timeline-type">Experience &middot; Current</span>
-                <h3 class="timeline-role">Senior Android Developer</h3>
-                <p class="timeline-org">NetSupport Ltd &middot; Peterborough (Remote)</p>
-              </div>
-              <span class="timeline-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-            <p class="timeline-summary">Sole Android engineer across 7 NetSupport apps—modernizing legacy Java/XML codebases to Kotlin &amp; Jetpack Compose, architecting 247Connect Agent from scratch, and migrating Classroom.cloud Student.</p>
-          </button>
-          <div class="expandable" id="exp-netsupport" aria-hidden="true">
-            <div class="expandable-inner timeline-details">
-              <p>Serving as the sole engineer accountable for end-to-end feature development and maintenance across 7 NetSupport Android applications. Key efforts include successfully modernizing a major portion of the codebase from legacy Java and XML views to Kotlin and Jetpack Compose.</p>
-              <p>Key achievements encompass architecting and building the 247Connect Agent app from the ground up using Kotlin and Compose, including integrating Accessibility-based remote control capabilities. Additionally, migrated the Classroom.cloud Student app to Kotlin and Compose, delivering core browser features, safeguarding phrase monitoring, and related functionalities.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-item reveal" style="--stagger: 1;">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-card glass-card" data-spotlight>
-          <button type="button" class="timeline-trigger" data-expand-target="exp-ctm" aria-expanded="false" aria-controls="exp-ctm">
-            <div class="timeline-head">
-              <div>
-                <span class="timeline-type">Experience</span>
-                <h3 class="timeline-role">Sr Software Engineer</h3>
-                <p class="timeline-org">comparethemarket.com</p>
-              </div>
-              <span class="timeline-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-            <p class="timeline-summary">Led design and development of Kotlin Android platform libraries, User-Session auth SDK, CI/CD automation, and Meerkat app integrations.</p>
-          </button>
-          <div class="expandable" id="exp-ctm" aria-hidden="true">
-            <div class="expandable-inner timeline-details">
-              <p>Although I started as a mid-senior Software Engineer, I got promoted to Senior Software Engineer. Leading the work of designing and developing Android libraries written in Kotlin in the platform team—such as the User-Session library module encapsulating identification, authorization, and authentication for CTM app users—I also helped the Android Experience team integrate those libraries into the Meerkat Android app. Other notable work includes improving and automating CI/CD workflows, increasing test automation coverage, writing and publishing documentation using Dokka, code reviews, agile ceremonies, and cross-functional collaboration with engineers, designers, product managers, and SDETs.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-item reveal" style="--stagger: 2;">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-card glass-card" data-spotlight>
-          <button type="button" class="timeline-trigger" data-expand-target="exp-stagecoach" aria-expanded="false" aria-controls="exp-stagecoach">
-            <div class="timeline-head">
-              <div>
-                <span class="timeline-type">Experience</span>
-                <h3 class="timeline-role">Android Tech Lead</h3>
-                <p class="timeline-org">Stagecoach Group</p>
-              </div>
-              <span class="timeline-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-            <p class="timeline-summary">Led Android team for 1M+ download UK Bus app—built real-time live bus map, COVID-19 "busy bus" indicator, and Google Pay integration.</p>
-          </button>
-          <div class="expandable" id="exp-stagecoach" aria-hidden="true">
-            <div class="expandable-inner timeline-details">
-              <p>As Android Tech Lead, I managed and mentored a team of developers while working hands-on. Apart from maintaining and adding functionalities to existing Stagecoach apps (Stagecoach UK Bus app, Oxford Tube app, etc.), I contributed to the vision and long-term technical strategy. The UK Bus app reached over a million downloads and ranked 13th in the Google Play UK Maps &amp; Navigation category (Oct 2020). Notable contributions include implementing a live map displaying real-time bus movement, building the "busy bus" feature during COVID-19 for social distancing, and integrating Google Pay at the Google London office where I also gave a technical presentation on it.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-item reveal" style="--stagger: 3;">
-        <div class="timeline-dot timeline-dot-edu" aria-hidden="true"></div>
-        <div class="timeline-card glass-card" data-spotlight>
-          <button type="button" class="timeline-trigger" data-expand-target="edu-mmu" aria-expanded="false" aria-controls="edu-mmu">
-            <div class="timeline-head">
-              <div>
-                <span class="timeline-type timeline-type-edu">Education &middot; 2012 – 2013</span>
-                <h3 class="timeline-role">MSc Computing (Distinction)</h3>
-                <p class="timeline-org">Manchester Metropolitan University &middot; Manchester, UK</p>
-              </div>
-              <span class="timeline-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-            <p class="timeline-summary">Graduated with Distinction across enterprise software engineering, OOP, and advanced databases.</p>
-          </button>
-          <div class="expandable" id="edu-mmu" aria-hidden="true">
-            <div class="expandable-inner timeline-details">
-              <p>Course modules included MSc Project, Enterprise Programming, Advanced Database System, Information System Management and Strategy, Object Oriented Programming, and Multimedia and Internet Application.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- WRITING & TRAVEL VLOGS -->
-<section id="stories" class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow">05 / Writing &amp; Vlogs</span>
-      <h2 class="section-title">Notes &amp; Travel Films</h2>
-    </div>
-
-    {% assign medium_posts = site.data.medium_posts | sort: "date" | reverse %}
-    <div class="stories-tabs reveal" role="tablist" aria-label="Stories view">
-      <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-story-tab="all">All</button>
-      <button type="button" class="filter-pill" role="tab" aria-selected="false" data-story-tab="blog">Technical Blog <span class="pill-count" id="blogCount">{{ medium_posts | size }}</span></button>
-      <button type="button" class="filter-pill" role="tab" aria-selected="false" data-story-tab="vlogs">Travel Vlog <span class="pill-count">4</span></button>
-    </div>
-
-    <!-- Technical Blog -->
-    <div class="story-group" data-story-group="blog">
-      <div class="app-group-header reveal">
-        <h3 class="app-group-title">Technical Blog</h3>
         {% if site.medium %}
-          <a class="group-ext-link" href="{{ site.medium }}" target="_blank" rel="noopener noreferrer">
-            <span>All on Medium</span>
+          <a href="{{ site.medium }}" class="articles-inline-link" target="_blank" rel="noopener noreferrer">
+            <span>Follow on Medium</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
         {% endif %}
+        <a href="{{ '/feed.xml' | relative_url }}" class="articles-inline-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+          <span>RSS</span>
+        </a>
       </div>
-      <div class="post-cards" id="mediumPosts" data-medium-feed="{{ site.medium_feed | default: 'https://medium.com/feed/@firozansar' }}">
-        {% for post in medium_posts %}
-          <a class="blog-card glass-card reveal" data-spotlight style="--stagger: {{ forloop.index0 }};" href="{{ post.url }}" target="_blank" rel="noopener noreferrer">
-            <div class="blog-card-top">
-              <div class="blog-meta-left">
-                <time class="blog-date" datetime="{{ post.date }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-                {% if forloop.first %}
-                  <span class="blog-latest-badge">Latest</span>
-                {% endif %}
-              </div>
-              <div class="tag-list">
-                {% for tag in post.tags limit: 4 %}
-                  <span class="tag-pill">{{ tag }}</span>
-                {% endfor %}
-              </div>
-            </div>
-            <h4 class="blog-card-title">{{ post.title }}</h4>
-            <p class="blog-card-excerpt">{{ post.excerpt }}</p>
-            <span class="blog-read-more">
-              <span>Read on Medium</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </span>
-          </a>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES LIST -->
+<section id="articles" class="articles-section" aria-label="Published articles">
+  <div class="container">
+    <div class="articles-toolbar hero-anim" style="--delay: 280ms;">
+      <div class="article-search-wrap">
+        <svg class="article-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="articleSearch" class="article-search-input" placeholder="Search articles by title or topic…" aria-label="Search articles">
+      </div>
+
+      <div class="topic-filters" id="articleTopicFilters" role="tablist" aria-label="Filter articles by topic">
+        <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-topic="all">All</button>
+        {% for tag in all_tags limit: 8 %}
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-topic="{{ tag | downcase }}">{{ tag }}</button>
         {% endfor %}
       </div>
-      <script type="application/json" id="mediumPostsData">{{ medium_posts | jsonify | replace: '</', '<\/' }}</script>
     </div>
 
-    <!-- Travel Vlog -->
-    <div class="story-group" data-story-group="vlogs">
-      <h3 class="app-group-title reveal">Travel Vlog</h3>
-      <div class="vlog-grid">
-        <button type="button" class="vlog-card glass-card reveal" style="--stagger: 0;" data-video-id="w_pi9zSG8Dw" data-video-title="Iceland Trip 2021" aria-label="Play Iceland Trip 2021 video">
-          <div class="vlog-thumb-wrap">
-            <img src="https://i.ytimg.com/vi/w_pi9zSG8Dw/hqdefault.jpg" alt="Iceland Trip 2021" class="vlog-thumb" loading="lazy">
-            <span class="vlog-play" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
+    <div class="post-cards articles-feed" id="mediumPosts" data-medium-feed="{{ site.medium_feed | default: 'https://medium.com/feed/@firozansar' }}">
+      {% for post in medium_posts %}
+        <a class="blog-card{% if forloop.first %} blog-card-featured{% endif %} glass-card" data-spotlight href="{{ post.url }}" target="_blank" rel="noopener noreferrer">
+          <div class="blog-card-top">
+            <div class="blog-meta-left">
+              {% if forloop.first %}
+                <span class="blog-latest-badge">Latest Article</span>
+              {% endif %}
+              <time class="blog-date" datetime="{{ post.date }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+            </div>
+            <div class="tag-list">
+              {% for tag in post.tags limit: 4 %}
+                <span class="tag-pill">{{ tag }}</span>
+              {% endfor %}
+            </div>
           </div>
-          <div class="vlog-meta">
-            <span class="vlog-year">2021</span>
-            <h4 class="vlog-title">Iceland Trip</h4>
-          </div>
-        </button>
+          <h2 class="blog-card-title">{{ post.title }}</h2>
+          {% if post.excerpt and post.excerpt != "" %}
+            <p class="blog-card-excerpt">{{ post.excerpt }}</p>
+          {% endif %}
+          <span class="blog-read-more">
+            <span>Read article on Medium</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
 
-        <button type="button" class="vlog-card glass-card reveal" style="--stagger: 1;" data-video-id="QJkEZgz-UFg" data-video-title="Paris Trip 2022" aria-label="Play Paris Trip 2022 video">
-          <div class="vlog-thumb-wrap">
-            <img src="https://i.ytimg.com/vi/QJkEZgz-UFg/hqdefault.jpg" alt="Paris Trip 2022" class="vlog-thumb" loading="lazy">
-            <span class="vlog-play" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
-          </div>
-          <div class="vlog-meta">
-            <span class="vlog-year">2022</span>
-            <h4 class="vlog-title">Paris Trip</h4>
-          </div>
-        </button>
+    <div class="articles-empty glass-card" id="articlesEmpty" hidden>
+      <p class="articles-empty-title">No matching articles found</p>
+      <p class="articles-empty-desc">Try another keyword or clear the active topic filter to browse all articles.</p>
+      <button type="button" class="btn-secondary" id="resetArticleFilters">Show all articles</button>
+    </div>
 
-        <button type="button" class="vlog-card glass-card reveal" style="--stagger: 2;" data-video-id="6ZlTcil93qM" data-video-title="Belgium Trip 2022" aria-label="Play Belgium Trip 2022 video">
-          <div class="vlog-thumb-wrap">
-            <img src="https://i.ytimg.com/vi/6ZlTcil93qM/hqdefault.jpg" alt="Belgium Trip 2022" class="vlog-thumb" loading="lazy">
-            <span class="vlog-play" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
-          </div>
-          <div class="vlog-meta">
-            <span class="vlog-year">2022</span>
-            <h4 class="vlog-title">Belgium Trip</h4>
-          </div>
-        </button>
-
-        <button type="button" class="vlog-card glass-card reveal" style="--stagger: 3;" data-video-id="JHjfOHr11cM" data-video-title="Oslo Trip 2022" aria-label="Play Oslo Trip 2022 video">
-          <div class="vlog-thumb-wrap">
-            <img src="https://i.ytimg.com/vi/JHjfOHr11cM/hqdefault.jpg" alt="Oslo Trip 2022" class="vlog-thumb" loading="lazy">
-            <span class="vlog-play" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
-          </div>
-          <div class="vlog-meta">
-            <span class="vlog-year">2022</span>
-            <h4 class="vlog-title">Oslo Trip</h4>
-          </div>
-        </button>
+    {% if site.medium %}
+      <div class="articles-archive-note">
+        <span>Synced automatically with Medium.</span>
+        <a href="{{ site.medium }}" target="_blank" rel="noopener noreferrer">
+          <span>Browse full Medium profile</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
       </div>
-    </div>
+    {% endif %}
+
+    <script type="application/json" id="mediumPostsData">{{ medium_posts | jsonify | replace: '</', '<\/' }}</script>
   </div>
 </section>
-
-<!-- SUPPORT INDEPENDENT WORK -->
-<section id="support" class="section dt-section-compact" aria-label="Support my work">
-  <div class="container">
-    {% include support-banner.html variant="site" %}
-  </div>
-</section>
-
-<!-- VIDEO LIGHTBOX MODAL -->
-<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
-  <div class="video-modal-backdrop" data-close-modal></div>
-  <div class="video-modal-dialog">
-    <div class="video-modal-header">
-      <h3 class="video-modal-title" id="videoModalTitle">Video</h3>
-      <button type="button" class="video-modal-close" data-close-modal aria-label="Close video">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="video-modal-frame" id="videoModalFrame"></div>
-  </div>
-</div>

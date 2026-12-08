@@ -228,12 +228,17 @@
     document.querySelectorAll('[data-spotlight]').forEach(attachSpotlight);
   }
 
-  // 8. Dynamic Medium articles (merges live RSS feed with static archive, newest on top)
+  // 8. Dynamic Medium articles (merges live RSS feed with static archive, newest on top + search & topic filters)
   const mediumContainer = document.getElementById('mediumPosts');
-  if (mediumContainer && typeof window.fetch === 'function') {
+  if (mediumContainer) {
     const feedUrl = mediumContainer.getAttribute('data-medium-feed');
     const blogCountEl = document.getElementById('blogCount');
+    const blogCountLabelEl = document.getElementById('blogCountLabel');
     const baselineScript = document.getElementById('mediumPostsData');
+    const topicFiltersEl = document.getElementById('articleTopicFilters');
+    const searchInputEl = document.getElementById('articleSearch');
+    const emptyStateEl = document.getElementById('articlesEmpty');
+    const resetFiltersBtn = document.getElementById('resetArticleFilters');
     const CACHE_TTL_MS = 10 * 60 * 1000;
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -386,11 +391,12 @@
       return svg;
     };
 
-    const createBlogCard = (post, index) => {
+    const createBlogCard = (post, index, isFeatured) => {
       const link = document.createElement('a');
-      link.className = 'blog-card glass-card reveal is-visible';
+      link.className = isFeatured
+        ? 'blog-card blog-card-featured glass-card'
+        : 'blog-card glass-card';
       link.setAttribute('data-spotlight', '');
-      link.style.setProperty('--stagger', String(index));
       link.href = post.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -401,18 +407,18 @@
       const metaLeft = document.createElement('div');
       metaLeft.className = 'blog-meta-left';
 
+      if (isFeatured) {
+        const badge = document.createElement('span');
+        badge.className = 'blog-latest-badge';
+        badge.textContent = 'Latest Article';
+        metaLeft.appendChild(badge);
+      }
+
       const timeEl = document.createElement('time');
       timeEl.className = 'blog-date';
       timeEl.setAttribute('datetime', post.date);
       timeEl.textContent = formatDisplayDate(post.date);
       metaLeft.appendChild(timeEl);
-
-      if (index === 0) {
-        const badge = document.createElement('span');
-        badge.className = 'blog-latest-badge';
-        badge.textContent = 'Latest';
-        metaLeft.appendChild(badge);
-      }
 
       top.appendChild(metaLeft);
 
@@ -426,7 +432,7 @@
       });
       top.appendChild(tagList);
 
-      const titleEl = document.createElement('h4');
+      const titleEl = document.createElement('h2');
       titleEl.className = 'blog-card-title';
       titleEl.textContent = post.title;
 
@@ -437,7 +443,7 @@
       const readMore = document.createElement('span');
       readMore.className = 'blog-read-more';
       const readLabel = document.createElement('span');
-      readLabel.textContent = 'Read on Medium';
+      readLabel.textContent = 'Read article on Medium';
       readMore.appendChild(readLabel);
       readMore.appendChild(createExternalIcon());
 
@@ -459,6 +465,120 @@
         const parsed = JSON.parse(baselineScript.textContent || '[]');
         if (Array.isArray(parsed)) baselinePosts = parsed;
       } catch (e) {}
+    }
+
+    let currentPosts = baselinePosts.slice();
+    let activeTopic = 'all';
+    let searchQuery = '';
+
+    const updateArticleCount = (count) => {
+      if (blogCountEl) blogCountEl.textContent = String(count);
+      if (blogCountLabelEl) blogCountLabelEl.textContent = count === 1 ? 'Article' : 'Articles';
+    };
+
+    const renderTopicPills = (posts) => {
+      if (!topicFiltersEl) return;
+      const counts = new Map();
+      const labels = new Map();
+      posts.forEach((post) => {
+        (post.tags || []).forEach((tag) => {
+          const key = String(tag || '').trim().toLowerCase();
+          if (!key) return;
+          counts.set(key, (counts.get(key) || 0) + 1);
+          if (!labels.has(key)) labels.set(key, tag);
+        });
+      });
+
+      const topTopics = Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([key]) => ({ key, label: labels.get(key) }));
+
+      if (activeTopic !== 'all' && !topTopics.some((t) => t.key === activeTopic)) {
+        activeTopic = 'all';
+      }
+
+      const fragment = document.createDocumentFragment();
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'filter-pill' + (activeTopic === 'all' ? ' is-active' : '');
+      allBtn.setAttribute('role', 'tab');
+      allBtn.setAttribute('aria-selected', String(activeTopic === 'all'));
+      allBtn.setAttribute('data-topic', 'all');
+      allBtn.textContent = 'All';
+      fragment.appendChild(allBtn);
+
+      topTopics.forEach(({ key, label }) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-pill' + (activeTopic === key ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(activeTopic === key));
+        btn.setAttribute('data-topic', key);
+        btn.textContent = label;
+        fragment.appendChild(btn);
+      });
+
+      topicFiltersEl.replaceChildren(fragment);
+    };
+
+    const renderFilteredPosts = () => {
+      const q = normalizeSpace(searchQuery).toLowerCase();
+      const isUnfiltered = activeTopic === 'all' && !q;
+
+      const filtered = currentPosts.filter((post) => {
+        const tags = Array.isArray(post.tags) ? post.tags : [];
+        if (activeTopic !== 'all') {
+          const hasTag = tags.some((t) => String(t).toLowerCase() === activeTopic);
+          if (!hasTag) return false;
+        }
+        if (q) {
+          const haystack = [post.title, post.excerpt, tags.join(' ')].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach((post, idx) => {
+        fragment.appendChild(createBlogCard(post, idx, isUnfiltered && idx === 0));
+      });
+      mediumContainer.replaceChildren(fragment);
+
+      if (emptyStateEl) {
+        emptyStateEl.hidden = filtered.length > 0;
+      }
+    };
+
+    if (topicFiltersEl) {
+      topicFiltersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-topic]');
+        if (!btn) return;
+        activeTopic = btn.getAttribute('data-topic') || 'all';
+        topicFiltersEl.querySelectorAll('[data-topic]').forEach((el) => {
+          const isActive = el === btn;
+          el.classList.toggle('is-active', isActive);
+          el.setAttribute('aria-selected', String(isActive));
+        });
+        renderFilteredPosts();
+      });
+    }
+
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', () => {
+        searchQuery = searchInputEl.value || '';
+        renderFilteredPosts();
+      });
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener('click', () => {
+        activeTopic = 'all';
+        searchQuery = '';
+        if (searchInputEl) searchInputEl.value = '';
+        renderTopicPills(currentPosts);
+        renderFilteredPosts();
+      });
     }
 
     const mergeAndRender = (liveItems) => {
@@ -515,22 +635,18 @@
         return tb - ta;
       });
 
-      if (blogCountEl) {
-        blogCountEl.textContent = String(merged.length);
-      }
+      updateArticleCount(merged.length);
 
-      if (postsSignature(merged) === postsSignature(baselinePosts)) {
+      if (postsSignature(merged) === postsSignature(currentPosts)) {
         return;
       }
 
-      const fragment = document.createDocumentFragment();
-      merged.forEach((post, idx) => {
-        fragment.appendChild(createBlogCard(post, idx));
-      });
-      mediumContainer.replaceChildren(fragment);
+      currentPosts = merged;
+      renderTopicPills(currentPosts);
+      renderFilteredPosts();
     };
 
-    if (feedUrl) {
+    if (feedUrl && typeof window.fetch === 'function') {
       const cacheKey = 'mediumFeedCache:v1:' + feedUrl;
       let cachedItems = null;
       try {
