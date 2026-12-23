@@ -1,0 +1,37 @@
+name: Sync Personal Site Essays
+
+on:
+  schedule:
+    # Run daily at 07:00 UTC to pull the latest essays from firozansar.com RSS
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and update latest essays from firozansar.com
+        run: python3 scripts/sync_personal_site.py
+
+      - name: Commit updated essays if changed
+        run: |
+          if git diff --quiet -- _data/personal_posts.json; then
+            echo "No new essays from firozansar.com."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/personal_posts.json
+          git commit -m "Sync latest essays from firozansar.com"
+          git push

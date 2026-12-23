@@ -128,8 +128,19 @@
       </nav>
 
       <nav class="footer-col" aria-label="Support and external links">
-        <h3 class="footer-heading">Support &amp; Reading</h3>
+        <h3 class="footer-heading">Publication &amp; Support</h3>
         <ul class="footer-list">
+          {% if site.personal_site %}
+            <li><a href="{{ site.personal_site.url }}/?{{ site.personal_site.ref_param | default: 'ref=github-pages' }}&amp;source=footer" target="_blank" rel="noopener noreferrer">{{ site.personal_site.label | default: "firozansar.com" }} &nearr;</a></li>
+            {% assign footer_nl = site.personal_site.newsletter_url | default: site.personal_site.url %}
+            {% if footer_nl contains '#' %}
+              {% assign nl_parts = footer_nl | split: '#' %}
+              {% assign nl_href = nl_parts[0] | append: '?' | append: site.personal_site.ref_param | append: '&source=footer#' | append: nl_parts[1] %}
+            {% else %}
+              {% assign nl_href = footer_nl | append: '?' | append: site.personal_site.ref_param | append: '&source=footer' %}
+            {% endif %}
+            <li><a href="{{ nl_href }}" target="_blank" rel="noopener noreferrer">Newsletter &nearr;</a></li>
+          {% endif %}
           {% if site.kofi %}
             <li><a href="{{ site.kofi }}" target="_blank" rel="noopener noreferrer">Support on Ko-fi &nearr;</a></li>
           {% endif %}

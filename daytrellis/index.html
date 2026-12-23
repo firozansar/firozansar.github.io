@@ -10,6 +10,13 @@ hide_footer_cta: true
 <div class="dt-page">
   <div class="container">
     {% include daytrellis-nav.html %}
+    {% if site.personal_site %}
+      <div class="project-story-banner">
+        <a href="{{ site.personal_site.url }}/?{{ site.personal_site.ref_param | default: 'ref=github-pages' }}&amp;source=daytrellis-top" target="_blank" rel="noopener noreferrer">
+          <span>Read the architecture breakdown and lessons learned on {{ site.personal_site.label | default: "firozansar.com" }} &rarr;</span>
+        </a>
+      </div>
+    {% endif %}
   </div>
 
   <!-- DAYTRELLIS HERO -->
@@ -262,6 +269,7 @@ hide_footer_cta: true
   <section class="section dt-section-compact" id="support-development" aria-label="Support DayTrellis development">
     <div class="container">
       {% include support-banner.html variant="app" %}
+      {% include publication-card.html source="daytrellis-footer" heading="Read the architecture breakdown &amp; lessons learned" description="This page hosts the DayTrellis overview, privacy policy, and support docs. For deep-dive essays on local-first mobile architecture and the newsletter, visit firozansar.com." %}
     </div>
   </section>
 </div>

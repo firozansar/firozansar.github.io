@@ -1,0 +1,41 @@
+{% if site.personal_site %}
+{% assign ref_param = site.personal_site.ref_param | default: "ref=github-pages" %}
+{% assign card_source = include.source | default: "project-footer" %}
+{% assign writing_url = site.personal_site.writing_url | default: site.personal_site.url %}
+{% assign newsletter_url = site.personal_site.newsletter_url | default: site.personal_site.url %}
+{% if writing_url contains '?' %}
+  {% assign writing_href = writing_url | append: '&' | append: ref_param | append: '&source=' | append: card_source %}
+{% else %}
+  {% assign writing_href = writing_url | append: '?' | append: ref_param | append: '&source=' | append: card_source %}
+{% endif %}
+{% if newsletter_url contains '#' %}
+  {% assign nl_parts = newsletter_url | split: '#' %}
+  {% assign newsletter_href = nl_parts[0] | append: '?' | append: ref_param | append: '&source=' | append: card_source | append: '#' | append: nl_parts[1] %}
+{% elsif newsletter_url contains '?' %}
+  {% assign newsletter_href = newsletter_url | append: '&' | append: ref_param | append: '&source=' | append: card_source %}
+{% else %}
+  {% assign newsletter_href = newsletter_url | append: '?' | append: ref_param | append: '&source=' | append: card_source %}
+{% endif %}
+
+<aside class="pub-author-card glass-card reveal" data-spotlight aria-label="Read more on {{ site.personal_site.label | default: 'firozansar.com' }}">
+  <div class="pub-author-main">
+    <img class="pub-author-avatar" src="{{ '/static/img/' | append: site.avatar | relative_url }}" alt="{{ site.author }}" width="48" height="48">
+    <div class="pub-author-copy">
+      <span class="pub-author-eyebrow">The Publication &middot; {{ site.personal_site.label | default: "firozansar.com" }}</span>
+      <h2 class="pub-author-title">{{ include.heading | default: "Read the architecture breakdown &amp; lessons learned" }}</h2>
+      <p class="pub-author-desc">
+        {{ include.description | default: "This site is the workshop for live demos, app docs, and quick references. For deep-dive essays, mobile AI architecture write-ups, and the newsletter, visit my main publication." }}
+      </p>
+    </div>
+  </div>
+  <div class="pub-author-actions">
+    <a href="{{ writing_href }}" class="btn-primary pub-author-btn" target="_blank" rel="noopener noreferrer">
+      <span>Browse Essays</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+    <a href="{{ newsletter_href }}" class="btn-secondary pub-author-btn" target="_blank" rel="noopener noreferrer">
+      <span>Newsletter</span>
+    </a>
+  </div>
+</aside>
+{% endif %}

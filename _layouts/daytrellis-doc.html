@@ -5,6 +5,13 @@ layout: layout
 <article class="post-shell dt-doc-shell">
   <div class="container">
     {% include daytrellis-nav.html %}
+    {% if site.personal_site %}
+      <div class="project-story-banner">
+        <a href="{{ site.personal_site.url }}/?{{ site.personal_site.ref_param | default: 'ref=github-pages' }}&amp;source=daytrellis-doc-top" target="_blank" rel="noopener noreferrer">
+          <span>Read the architecture breakdown and lessons learned on {{ site.personal_site.label | default: "firozansar.com" }} &rarr;</span>
+        </a>
+      </div>
+    {% endif %}
 
     <header class="post-header dt-doc-header reveal">
       <div class="dt-doc-brand">
@@ -44,5 +51,7 @@ layout: layout
         <a href="{{ '/daytrellis/changelog/' | relative_url }}">Changelog</a>
       </div>
     </aside>
+
+    {% include publication-card.html source="daytrellis-doc-footer" heading="Read the architecture breakdown &amp; lessons learned" description="Documentation lives here in the workshop. For the full engineering story behind DayTrellis, mobile AI architecture essays, and the newsletter, visit firozansar.com." %}
   </div>
 </article>

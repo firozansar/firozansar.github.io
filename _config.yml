@@ -16,6 +16,23 @@ stackoverflow: users/1934633/firoz-ansari
 medium: https://medium.com/@firozansar
 medium_feed: https://medium.com/feed/@firozansar
 kofi: https://ko-fi.com/firozansari
+
+# Personal Publication Site (firozansar.com)
+# This GitHub Pages site (firozansari.info) serves as the workshop;
+# firozansar.com serves as the primary publication for deep-dive essays & newsletter.
+personal_site:
+  url: "https://firozansar.com"
+  label: "firozansar.com"
+  feed_url: "https://firozansar.com/rss.xml"
+  writing_url: "https://firozansar.com/"
+  newsletter_url: "https://firozansar.com/#newsletter"
+  ref_param: "ref=github-pages"
+  featured_essay:
+    title: "The Local-First AI Router: Architecting Hybrid Cloud/On-Device Fallback Pipelines on Mobile"
+    hook: "Most mobile teams shipping generative AI features end up trapped in a false dichotomy between cloud latency and on-device limits. Learn the architecture behind a resilient hybrid router in five minutes."
+    url: "https://firozansar.com/"
+    read_time: "5 min read"
+    value_prop: "A practical blueprint for shipping reliable, privacy-respecting AI features on Android & iOS without burning cloud budgets."
 # Disqus
 # disqus: firozansar
 google_analytics: AW-981728270

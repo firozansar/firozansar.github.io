@@ -1,3 +1,25 @@
+{% assign latest_personal_post = site.data.personal_posts | sort: "date" | reverse | first %}
+{% assign announcement_title = latest_personal_post.title | default: site.personal_site.featured_essay.title %}
+{% assign announcement_base_url = latest_personal_post.url | default: site.personal_site.featured_essay.url | default: site.personal_site.url %}
+{% assign ref_param = site.personal_site.ref_param | default: "ref=github-pages" %}
+{% if announcement_base_url contains '?' %}
+  {% assign announcement_url = announcement_base_url | append: '&' | append: ref_param | append: '&source=announcement-bar' %}
+{% else %}
+  {% assign announcement_url = announcement_base_url | append: '?' | append: ref_param | append: '&source=announcement-bar' %}
+{% endif %}
+
+{% if site.personal_site and announcement_title %}
+  <div class="announcement-bar" role="region" aria-label="Latest essay announcement">
+    <div class="container announcement-inner">
+      <a href="{{ announcement_url }}" class="announcement-link" target="_blank" rel="noopener noreferrer">
+        <span class="announcement-label">New essay</span>
+        <span class="announcement-title">{{ announcement_title }}</span>
+        <span class="announcement-cta">&mdash; read it on {{ site.personal_site.label | default: "firozansar.com" }} &rarr;</span>
+      </a>
+    </div>
+  </div>
+{% endif %}
+
 <header class="site-header" role="banner">
   <div class="container header-inner">
     <a href="{{ '/' | relative_url }}" class="site-brand" aria-label="{{ site.author }} — Home">
@@ -10,10 +32,17 @@
 
     <div class="header-actions">
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' or page.url == '/index.html' or page.layout == 'post' %} is-active{% endif %}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Articles</a>
+        <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' or page.url == '/index.html' or page.layout == 'post' %} is-active{% endif %}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Workshop</a>
         <a href="{{ '/about/' | relative_url }}" class="nav-link{% if page.url contains '/about' %} is-active{% endif %}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/daytrellis/' | relative_url }}" class="nav-link{% if page.url contains '/daytrellis' %} is-active{% endif %}"{% if page.url contains '/daytrellis' %} aria-current="page"{% endif %}>DayTrellis</a>
       </nav>
+
+      {% if site.personal_site %}
+        <a href="{{ site.personal_site.url }}/?{{ ref_param }}&amp;source=navbar" class="nav-site-cta" target="_blank" rel="noopener noreferrer">
+          <span>{{ site.personal_site.label | default: "firozansar.com" }}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      {% endif %}
 
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
         <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
